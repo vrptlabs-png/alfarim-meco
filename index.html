@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meco Alfarim — Private Villas, Portugal's Hidden Coast</title>
+<meta name="description" content="4 private villas. 4 minutes from the beach. 36 minutes from Lisbon. Pre-sale now open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#f5f0e8;--surface:#ede8df;--text:#2c2925;--text-light:#7c7167;--accent:#8b7355;--border:rgba(44,41,37,.1);--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:72px;display:flex;align-items:center;justify-content:space-between;background:rgba(245,240,232,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:300;letter-spacing:4px;text-transform:uppercase;color:var(--text);text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{font-size:11px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.lang-toggle{font-size:11px;letter-spacing:1px;color:var(--text-light);background:none;border:1px solid var(--border);padding:5px 12px;border-radius:100px;cursor:pointer;font-family:'Inter';transition:all .2s}
+.lang-toggle:hover{color:var(--text);border-color:var(--accent)}
+
+/* HERO */
+.hero{height:100vh;position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.hero-img{position:absolute;inset:0;background:url('images/exterior1.png') center/cover no-repeat;filter:brightness(.85)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(44,41,37,.65) 0%,rgba(44,41,37,.1) 60%,transparent 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 80px;max-width:620px}
+.hero-tag{font-size:11px;font-weight:400;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:20px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;line-height:1.0;letter-spacing:-1px;color:#fff;margin-bottom:20px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.72);max-width:380px;line-height:1.7;font-weight:300;margin-bottom:36px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn-primary{display:inline-block;background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:all .2s}
+.btn-primary:hover{background:rgba(255,255,255,.15)}
+.btn-secondary{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:14px 32px;text-decoration:none;transition:all .2s}
+.btn-secondary:hover{background:rgba(255,255,255,.22)}
+.hero-location{position:absolute;bottom:32px;right:64px;z-index:2;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55);text-align:right}
+.hero-location strong{display:block;color:rgba(255,255,255,.85);margin-top:2px}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:2px;color:rgba(255,255,255,.45);text-transform:uppercase;text-decoration:none}
+.scroll-line{width:1px;height:40px;background:rgba(255,255,255,.3);animation:scrollLine 1.8s ease-in-out infinite}
+@keyframes scrollLine{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:.7;transform:scaleY(.5)}}
+
+/* SECTIONS */
+section{padding:100px 0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 64px}
+.section-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;letter-spacing:-.5px;color:var(--text);line-height:1.2;margin-bottom:16px}
+.section-title em{font-style:italic}
+.section-sub{font-size:15px;color:var(--text-light);max-width:520px;line-height:1.8;font-weight:300}
+
+/* INTRO */
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.intro-stats{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:48px}
+.stat{padding-top:20px;border-top:1px solid var(--border)}
+.stat .n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--text)}
+.stat .l{font-size:12px;color:var(--text-light);margin-top:4px;letter-spacing:.5px}
+.intro-img{border-radius:4px;overflow:hidden;position:relative;background:#f5f0e8;cursor:pointer}
+.intro-img img{width:100%;height:580px;object-fit:cover;display:block;object-position:center center}
+
+/* GALLERY - LIGHTBOX */
+.gallery{background:var(--surface);padding:80px 0}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery-item:nth-child(1){grid-column:1}
+.gallery-item:nth-child(2){grid-column:2}
+.gallery-item:nth-child(3){grid-column:3}
+.gallery-item:nth-child(4){grid-column:1}
+.gallery-item:nth-child(5){grid-column:2}
+.gallery-item{overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3}
+.gallery-item.tall{aspect-ratio:3/4;grid-row:span 1}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.gallery-item:hover img{transform:scale(1.04)}
+.gallery-item::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
+.gallery-item:hover::after{background:rgba(0,0,0,.08)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:90vw;max-height:90vh;object-fit:contain;display:block;border-radius:2px}
+.lb-close{position:absolute;top:24px;right:32px;color:rgba(255,255,255,.7);font-size:32px;cursor:pointer;background:none;border:none;line-height:1;font-weight:300}
+.lb-close:hover{color:#fff}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.7);font-size:40px;cursor:pointer;background:none;border:none;padding:16px;font-weight:300;line-height:1;transition:color .2s}
+.lb-prev{left:16px}.lb-next{right:16px}
+.lb-prev:hover,.lb-next:hover{color:#fff}
+.lb-counter{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px}
+
+/* CTA STRIP */
+.cta-strip{background:var(--text);padding:60px;text-align:center}
+.cta-strip p{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:28px;letter-spacing:-.3px}
+.cta-strip .btn-white{display:inline-block;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:14px 40px;text-decoration:none;transition:all .2s}
+.cta-strip .btn-white:hover{background:rgba(255,255,255,.1)}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px}
+.feat{padding:36px 28px;border-left:1px solid var(--border)}
+.feat:first-child{border-left:none}
+.feat h4{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:8px}
+.feat p{font-size:13px;color:var(--text-light);line-height:1.7}
+
+/* VILLAS */
+.villa-tabs{display:flex;gap:4px;margin-bottom:48px}
+.villa-tab{font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 28px;border:1px solid var(--border);cursor:pointer;color:var(--text-light);background:transparent;transition:all .2s;font-family:'Inter'}
+.villa-tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+.villa-panel{display:none}
+.villa-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.villa-type-title{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--text);margin-bottom:4px}
+.villa-type-sub{font-size:13px;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:32px}
+.specs-list{list-style:none}
+.specs-list li{padding:14px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;font-size:14px}
+.specs-list li .key{color:var(--text-light)}.specs-list li .val{font-weight:500;color:var(--text)}
+.villa-floorplan{cursor:pointer}
+.villa-floorplan img{width:100%;border-radius:4px;transition:opacity .2s}
+.villa-floorplan:hover img{opacity:.9}
+
+/* LOCATION */
+.location{background:var(--surface)}
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.distance-item{padding:16px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px}
+.distance-num{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--accent);min-width:80px}
+.distance-label{font-size:14px;color:var(--text)}.distance-sub{font-size:12px;color:var(--text-light)}
+.location-img{border-radius:4px;overflow:hidden}
+.location-img img{width:100%;height:480px;object-fit:cover}
+
+/* CONTACT */
+.contact{background:var(--text);color:#fff}
+.contact .section-label{color:rgba(255,255,255,.4)}
+.contact .section-title{color:#fff}
+.contact .section-sub{color:rgba(255,255,255,.55);max-width:440px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-form{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 0;border:none;border-bottom:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-family:'Inter';font-size:14px;outline:none;transition:border-color .2s}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.35)}
+.form-group select option{background:#2c2925}
+.form-group input:focus,.form-group textarea:focus{border-bottom-color:rgba(255,255,255,.6)}
+.form-group textarea{resize:none;height:80px}
+.form-btn{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;font-family:'Inter';font-size:11px;letter-spacing:2.5px;text-transform:uppercase;padding:15px 36px;cursor:pointer;width:fit-content;margin-top:8px;transition:all .2s}
+.form-btn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7)}
+.form-note{font-size:12px;color:rgba(255,255,255,.3);margin-top:8px}
+.contact-info{padding-top:48px}
+.presale-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:24px 28px;margin-top:32px}
+.presale-box .label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:10px}
+.presale-box .value{font-family:'Cormorant Garamond',serif;font-size:22px;color:#fff}
+
+footer{background:var(--text);border-top:1px solid rgba(255,255,255,.08);padding:28px 64px;display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:12px;color:rgba(255,255,255,.3);letter-spacing:.5px}
+
+[lang-pt]{display:none}
+body.lang-pt [lang-en]{display:none}
+body.lang-pt [lang-pt]{display:block}
+
+@media(max-width:880px){
+  nav{padding:0 24px}.nav-links{display:none}
+  .hero-content{padding:0 24px 60px}.hero h1{font-size:44px}.hero-btns{flex-direction:column;align-items:flex-start}
+  .wrap{padding:0 24px}
+  .intro-grid,.villa-panel.active,.location-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .features-grid{grid-template-columns:1fr 1fr}
+  .feat{border-left:none;border-top:1px solid var(--border)}
+  .form-row{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:8px;text-align:center;padding:24px}
+  .lb-prev{left:4px}.lb-next{right:4px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Alfarim</a>
+  <div class="nav-links">
+    <a href="#about"><span lang-en>The Project</span><span lang-pt>O Projeto</span></a>
+    <a href="#villas"><span lang-en>Homes</span><span lang-pt>Casas</span></a>
+    <a href="#location"><span lang-en>Location</span><span lang-pt>Localização</span></a>
+    <a href="#contact"><span lang-en>Contact</span><span lang-pt>Contato</span></a>
+  </div>
+  <button class="lang-toggle" onclick="toggleLang()" id="langBtn">PT</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Meco · Alfarim · Portugal</div>
+    <h1 lang-en>A Place<br>To Belong</h1>
+    <h1 lang-pt style="display:none">Um Lugar<br>Para Chamar<br>de Seu</h1>
+    <p class="hero-sub" lang-en>4 private villas. Private pools. Nature.<br>Portugal's hidden coast, 36 minutes from Lisbon.</p>
+    <p class="hero-sub" lang-pt style="display:none">4 villas privadas. Piscinas privadas. Natureza.<br>A costa escondida de Portugal.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary"><span lang-en>Request Information</span><span lang-pt>Solicitar Informações</span></a>
+      <a href="#about" class="btn-secondary"><span lang-en>Discover the Project</span><span lang-pt>Descobrir o Projeto</span></a>
+    </div>
+  </div>
+  
+  <div style="position:absolute;bottom:40px;right:64px;z-index:2;background:rgba(245,240,232,.95);border-radius:50%;width:140px;height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(0,0,0,.25)">
+  <div style="font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-light);font-family:Inter,sans-serif;margin-bottom:4px">From</div>
+  <div style="font-family:Cormorant Garamond,serif;font-size:26px;font-weight:700;color:#8b4513;line-height:1.1;letter-spacing:-.3px">€650K</div>
+  <div style="font-size:9px;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-top:5px;font-weight:600">Pre-sale</div>
+</div>
+<a href="#about" class="hero-scroll">
+    <span lang-en>Scroll</span><span lang-pt style="display:none">Deslizar</span>
+    <div class="scroll-line"></div>
+  </a>
+</div>
+
+<!-- INTRO -->
+<section id="about">
+  <div class="wrap">
+    <div class="intro-grid">
+      <div>
+        <span class="section-label" lang-en>The Project</span>
+        <span class="section-label" lang-pt style="display:none">O Projeto</span>
+        <div class="section-title" lang-en>Boutique living<br>by the <em>sea</em></div>
+        <div class="section-title" lang-pt style="display:none">Vida boutique<br>à beira <em>mar</em></div>
+        <p class="section-sub" lang-en>A boutique residential development <strong>located just 4 minutes from the beach and 36 minutes from Lisbon</strong>. Designed for modern coastal living — privacy, spacious indoor and outdoor living, abundant natural light, and an exceptional location just minutes from the beach.</p>
+        <p class="section-sub" lang-pt style="display:none">Um empreendimento residencial boutique localizado a apenas 4 minutos da praia e 36 minutos de Lisboa. Projetado para a vida costeira moderna — privacidade, espaços amplos, luz natural abundante.</p>
+        <div class="intro-stats">
+          <div class="stat"><div class="n">4</div><div class="l" lang-en>Private Villas</div><div class="l" lang-pt style="display:none">Villas Privadas</div></div>
+          <div class="stat"><div class="n" style="font-size:24px">403–550m²</div><div class="l" lang-en>Private Plot Each</div><div class="l" lang-pt style="display:none">Lote Privado</div></div>
+          <div class="stat"><div class="n">4 min</div><div class="l" lang-en>From the Beach</div><div class="l" lang-pt style="display:none">Da Praia</div></div>
+          <div class="stat"><div class="n">2028</div><div class="l" lang-en>Expected Completion</div><div class="l" lang-pt style="display:none">Conclusão Prevista</div></div>
+        </div>
+      </div>
+      <div class="intro-img">
+        <img src="images/sketch_villa.jpg" alt="Meco Alfarim — Architectural Sketch" style="width:100%;height:620px;object-fit:contain;object-position:center center;background:#f5f0e8;cursor:pointer" onclick="openLightboxSingle('images/sketch_villa.jpg')">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP 1 -->
+<div class="cta-strip">
+  <p lang-en>Pre-sale now open — limited to 4 private villas</p>
+  <p lang-pt style="display:none">Pré-venda aberta — limitado a 4 villas privadas</p>
+  <a href="#contact" class="btn-white" lang-en>Request Information</a>
+  <a href="#contact" class="btn-white" lang-pt style="display:none">Solicitar Informações</a>
+</div>
+
+<!-- FEATURES -->
+<section style="padding-top:80px;padding-bottom:80px">
+  <div class="wrap">
+    <span class="section-label" lang-en>Included in Every Villa</span>
+    <span class="section-label" lang-pt style="display:none">Incluído em Cada Villa</span>
+    <div class="features-grid">
+      <div class="feat">
+        <h4 lang-en>Private Plot</h4><h4 lang-pt style="display:none">Lote Privado</h4>
+        <p lang-en>350 sqm exclusive plot with landscaped garden.</p>
+        <p lang-pt style="display:none">350 m² de lote exclusivo com jardim.</p>
+      </div>
+      <div class="feat">
+        <h4 lang-en>Heated Pool</h4><h4 lang-pt style="display:none">Piscina Aquecida</h4>
+        <p lang-en>Private heated swimming pool included in every unit.</p>
+        <p lang-pt style="display:none">Piscina privada aquecida incluída em cada unidade.</p>
+      </div>
+      <div class="feat">
+        <h4 lang-en>Natural Light</h4><h4 lang-pt style="display:none">Luz Natural</h4>
+        <p lang-en>Floor-to-ceiling glazing, south-facing terraces.</p>
+        <p lang-pt style="display:none">Envidraçamento total, terraços virados a sul.</p>
+      </div>
+      <div class="feat">
+        <h4 lang-en>Storage Room</h4><h4 lang-pt style="display:none">Arrecadação</h4>
+        <p lang-en>Private storage room included with every unit.</p>
+        <p lang-pt style="display:none">Arrecadação privada incluída em cada unidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLAS -->
+<section id="villas" style="background:var(--surface)">
+  <div class="wrap">
+    <span class="section-label" lang-en>The Homes</span>
+    <span class="section-label" lang-pt style="display:none">As Casas</span>
+    <div class="section-title" lang-en>Two typologies,<br>one <em>vision</em></div>
+    <div class="section-title" lang-pt style="display:none">Duas tipologias,<br>uma <em>visão</em></div>
+    <div style="margin-bottom:48px"></div>
+
+    <!-- VILLAS GALLERY -->
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:6px;margin-bottom:56px">
+      <div style="grid-row:1/3;overflow:hidden;border-radius:4px;cursor:pointer" onclick="openLightbox(0)">
+        <img src="images/4villas_aerial.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center center;transition:transform .5s" onmouseover="this.style.transform='scale(1.03)'" onmouseout="this.style.transform='scale(1)'" alt="4 villas aerial view">
+      </div>
+      <div style="overflow:hidden;border-radius:4px;cursor:pointer" onclick="openLightbox(1)">
+        <img src="images/exterior1.png" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" alt="Villa exterior">
+      </div>
+      <div style="overflow:hidden;border-radius:4px;cursor:pointer" onclick="openLightbox(2)">
+        <img src="images/living2.jpg" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" alt="Kitchen and living">
+      </div>
+      <div style="overflow:hidden;border-radius:4px;cursor:pointer" onclick="openLightbox(3)">
+        <img src="images/bedroom_master.jpg" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" alt="Master bedroom">
+      </div>
+      <div style="overflow:hidden;border-radius:4px;cursor:pointer;background:var(--surface);display:flex;align-items:center;justify-content:center" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <div style="text-align:center;padding:16px">
+          <div style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:300;color:var(--text);margin-bottom:8px">Request Brochure</div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)">All images →</div>
+        </div>
+      </div>
+    </div>
+
+        <div class="villa-tabs">
+      <button class="villa-tab active" onclick="showVilla('t2',event)">T2 — 2 Bedrooms</button>
+      <button class="villa-tab" onclick="showVilla('t3',event)">T3 — 3 Bedrooms</button>
+    </div>
+    <div class="villa-panel active" id="panel-t2">
+      <div class="villa-specs">
+        <div class="villa-type-title">T2</div>
+        <div class="villa-type-sub" lang-en>2 Bedrooms + Living Room</div>
+        <div style="padding:0 0 20px 0;margin-bottom:20px;border-bottom:1px solid var(--border)">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:6px">Price from</div>
+          <div style="font-family:Cormorant Garamond,serif;font-size:44px;font-weight:500;color:#8b4513;letter-spacing:-.5px;line-height:1">€650,000</div>
+          <div style="display:inline-block;margin-top:8px;background:rgba(139,115,85,.12);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:100px">Pre-sale Open</div>
+        </div>
+        <div class="villa-type-sub" lang-pt style="display:none">2 Quartos + Sala</div>
+        <ul class="specs-list">
+          <li><span class="key" lang-en>Total Area</span><span class="val"><strong>403.0 m²</strong></span></li>
+          <li><span class="key" lang-en>Built Area</span><span class="val"><strong>127.0 m²</strong></span></li>
+          <li><span class="key" lang-en>Bathrooms</span><span class="val">2 (+ guest WC)</span></li>
+          <li><span class="key" lang-en>Floors</span><span class="val">2</span></li>
+          <li><span class="key" lang-en>Private heated pool</span><span class="val" lang-en>Included</span></li>
+          <li><span class="key" lang-en>Private garden</span><span class="val">276.0 m²</span></li>
+        </ul>
+      </div>
+      <div class="villa-floorplan" onclick="openLightboxSingle('images/floorplan_t2.jpg')" style="cursor:pointer">
+        <img src="images/floorplan_t2.jpg" alt="T2 Floor Plan" id="villa-t2-img">
+        <p style="font-size:11px;color:var(--text-light);letter-spacing:1px;margin-top:10px;text-align:center" lang-en>Click to enlarge</p>
+      </div>
+    </div>
+    <div class="villa-panel" id="panel-t3">
+      <div class="villa-specs">
+        <div class="villa-type-title">T3</div>
+        <div class="villa-type-sub" lang-en>3 Bedrooms + Living Room</div>
+        <div style="padding:0 0 20px 0;margin-bottom:20px;border-bottom:1px solid var(--border)">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:6px">Price from</div>
+          <div style="font-family:Cormorant Garamond,serif;font-size:44px;font-weight:500;color:#8b4513;letter-spacing:-.5px;line-height:1">€650,000</div>
+          <div style="display:inline-block;margin-top:8px;background:rgba(139,115,85,.12);color:var(--accent);font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:4px 14px;border-radius:100px">Pre-sale Open</div>
+        </div>
+        <div class="villa-type-sub" lang-pt style="display:none">3 Quartos + Sala</div>
+        <ul class="specs-list">
+          <li><span class="key" lang-en>Total Area</span><span class="val"><strong>550.0 m²</strong></span></li>
+          <li><span class="key" lang-en>Built Area</span><span class="val"><strong>167.0 m²</strong></span></li>
+          <li><span class="key" lang-en>Bathrooms</span><span class="val">3 (+ guest WC)</span></li>
+          <li><span class="key" lang-en>Floors</span><span class="val">2</span></li>
+          <li><span class="key" lang-en>Private heated pool</span><span class="val">Included</span></li>
+          <li><span class="key" lang-en>Private garden</span><span class="val">383.0 m²</span></li>
+        </ul>
+      </div>
+      <div class="villa-floorplan" onclick="openLightboxSingle('images/floorplan_t3_new.jpg')" style="cursor:pointer">
+        <img src="images/floorplan_t3_new.jpg" alt="T3 Floor Plan" id="villa-t3-img">
+        <p style="font-size:11px;color:var(--text-light);letter-spacing:1px;margin-top:10px;text-align:center" lang-en>Click to enlarge</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP 2 -->
+<div class="cta-strip" style="background:var(--accent)">
+  <p lang-en>Only 4 villas available — secure your priority reservation</p>
+  <p lang-pt style="display:none">Apenas 4 villas disponíveis — garanta a sua reserva prioritária</p>
+  <a href="#contact" class="btn-white" lang-en>Reserve Now</a>
+  <a href="#contact" class="btn-white" lang-pt style="display:none">Reservar Agora</a>
+</div>
+
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="wrap">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+      <div>
+        <span class="section-label" lang-en>Location</span>
+        <div class="section-title" lang-en>Minutes from<br>everything that <em>matters</em></div>
+        <p class="section-sub" lang-en>Alfarim is one of Portugal's last unspoiled coastal villages — private, natural, and perfectly connected to Lisbon.</p>
+        <div style="display:flex;gap:0;margin-top:40px;border-top:1px solid var(--border)">
+          <div style="flex:1;padding:20px 0;border-right:1px solid var(--border);text-align:center">
+            <div style="font-family:Cormorant Garamond,serif;font-size:52px;font-weight:300;color:var(--text);line-height:1;letter-spacing:-1px">4</div>
+            <div style="font-size:10px;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px">MIN</div>
+            <div style="font-size:11px;color:var(--text-light);margin-top:3px" lang-en>Beach</div>
+          </div>
+          <div style="flex:1;padding:20px 0;border-right:1px solid var(--border);text-align:center">
+            <div style="font-family:Cormorant Garamond,serif;font-size:52px;font-weight:300;color:var(--text);line-height:1;letter-spacing:-1px">36</div>
+            <div style="font-size:10px;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px">MIN</div>
+            <div style="font-size:11px;color:var(--text-light);margin-top:3px" lang-en>Lisbon</div>
+          </div>
+          <div style="flex:1;padding:20px 0;text-align:center">
+            <div style="font-family:Cormorant Garamond,serif;font-size:52px;font-weight:300;color:var(--text);line-height:1;letter-spacing:-1px">45</div>
+            <div style="font-size:10px;color:var(--accent);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-top:5px">MIN</div>
+            <div style="font-size:11px;color:var(--text-light);margin-top:3px" lang-en>Airport</div>
+          </div>
+        </div>
+      </div>
+      <div style="cursor:pointer" onclick="openLightboxSingle('images/meco_beach_hq.jpg')">
+        <img src="images/meco_beach_hq.jpg" alt="Praia de Meco" style="width:100%;height:440px;object-fit:cover;object-position:center center;border-radius:4px;display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <span class="section-label" lang-en>Pre-Sale · Limited Units</span>
+        <span class="section-label" lang-pt style="display:none">Pré-Venda · Unidades Limitadas</span>
+        <div class="section-title" lang-en>Reserve your<br><em>villa</em></div>
+        <div class="section-title" lang-pt style="display:none">Reserve a sua<br><em>villa</em></div>
+        <p class="section-sub" lang-en>Pre-sale is now open with a limited number of units available. Contact us to receive the full brochure, pricing, and to schedule a private visit.</p>
+        <p class="section-sub" lang-pt style="display:none">A pré-venda está aberta. Contacte-nos para receber a brochura completa e agendar uma visita privada.</p>
+        <div class="presale-box">
+          <div class="label" lang-en>Expected Completion</div>
+          <div class="label" lang-pt style="display:none">Conclusão Prevista</div>
+          <div class="value">2028 · ~24 months</div>
+        </div>
+      </div>
+      <form class="contact-form" action="https://formspree.io/f/REPLACE_WITH_YOUR_ENDPOINT" method="POST">
+        <input type="hidden" name="_source" value="meco-alfarim">
+        <div class="form-row">
+          <div class="form-group"><input type="text" name="name" placeholder="Name" required></div>
+          <div class="form-group"><input type="email" name="email" placeholder="Email" required></div>
+        </div>
+        <div class="form-group"><input type="tel" name="phone" placeholder="Phone (optional)"></div>
+        <div class="form-group">
+          <select name="interest">
+            <option value="" disabled selected>I'm interested in...</option>
+            <option value="t2">T2 — 2 Bedrooms</option>
+            <option value="t3">T3 — 3 Bedrooms</option>
+            <option value="both">Both typologies</option>
+            <option value="info">General information</option>
+          </select>
+        </div>
+        <div class="form-group"><textarea name="message" placeholder="Message (optional)"></textarea></div>
+        <button type="submit" class="form-btn" lang-en>Send Request</button>
+        <button type="submit" class="form-btn" lang-pt style="display:none">Enviar Pedido</button>
+        <p class="form-note" lang-en>We respond within 24 hours.</p>
+        <p class="form-note" lang-pt style="display:none">Respondemos em 24 horas.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Meco Alfarim · Portugal</p>
+  <p lang-en>Pre-sale · 4 Private Villas · Alfarim, Setúbal</p>
+  <p lang-pt style="display:none">Pré-venda · 4 Villas Privadas · Alfarim, Setúbal</p>
+</footer>
+
+<script>
+// LANGUAGE
+function toggleLang(){
+  const body=document.body,btn=document.getElementById('langBtn');
+  if(body.classList.contains('lang-pt')){
+    body.classList.remove('lang-pt');btn.textContent='PT';
+    document.querySelectorAll('[lang-en]').forEach(el=>el.style.display='');
+    document.querySelectorAll('[lang-pt]').forEach(el=>el.style.display='none');
+  }else{
+    body.classList.add('lang-pt');btn.textContent='EN';
+    document.querySelectorAll('[lang-en]').forEach(el=>el.style.display='none');
+    document.querySelectorAll('[lang-pt]').forEach(el=>el.style.display='');
+  }
+}
+
+// VILLA TABS
+function showVilla(type,e){
+  document.querySelectorAll('.villa-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.villa-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+type).classList.add('active');
+  if(e)e.target.classList.add('active');
+}
+
+// LIGHTBOX
+const galleryImages=[
+  'images/4villas_aerial.jpg','images/exterior1.png','images/living2.jpg','images/bedroom_master.jpg'
+];
+let lbIndex=0,lbImages=galleryImages;
+
+function openLightbox(idx){
+  lbImages=galleryImages;lbIndex=idx;
+  showLb();
+}
+function openLightboxSingle(src){
+  lbImages=[src];lbIndex=0;
+  showLb();
+}
+function showLb(){
+  document.getElementById('lbImg').src=lbImages[lbIndex];
+  document.getElementById('lbCounter').textContent=(lbIndex+1)+' / '+lbImages.length;
+  const lb=document.getElementById('lightboxEl');
+  lb.style.display='flex';
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightboxEl').style.display='none';
+  document.body.style.overflow='';
+}
+function closeLightboxOutside(e){}
+function moveLb(dir){
+  lbIndex=(lbIndex+dir+lbImages.length)%lbImages.length;
+  document.getElementById('lbImg').src=lbImages[lbIndex];
+  document.getElementById('lbCounter').textContent=(lbIndex+1)+' / '+lbImages.length;
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('lightboxEl').style.display!=='flex')return;
+  if(e.key==='ArrowRight')moveLb(1);
+  if(e.key==='ArrowLeft')moveLb(-1);
+  if(e.key==='Escape')closeLightbox();
+});
+</script>
+
+<!-- LIGHTBOX -->
+<div style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);align-items:center;justify-content:center" id="lightboxEl" onclick="if(event.target===this)closeLightbox()">
+  <button onclick="closeLightbox()" style="position:absolute;top:24px;right:32px;color:rgba(255,255,255,.7);font-size:40px;cursor:pointer;background:none;border:none;line-height:1;font-weight:300">×</button>
+  <button onclick="moveLb(-1)" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.7);font-size:48px;cursor:pointer;background:none;border:none;padding:16px;font-weight:300;line-height:1">‹</button>
+  <img id="lbImg" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain;display:block;border-radius:2px">
+  <button onclick="moveLb(1)" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.7);font-size:48px;cursor:pointer;background:none;border:none;padding:16px;font-weight:300;line-height:1">›</button>
+  <div id="lbCounter" style="position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.5);font-size:12px;letter-spacing:2px"></div>
+</div>
+</body>
+</html>
